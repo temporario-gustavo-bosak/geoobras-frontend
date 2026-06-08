@@ -1,0 +1,1150 @@
+@import "tailwindcss";
+
+/* ─── Custom fonts ───────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Jost';
+  src: url('./assets/fonts/Jost.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/Roboto.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+@theme inline {
+  --color-brand-blue: #0066A6;
+  --color-brand-gray: #727D84;
+  --color-brand-green: #00984A;
+  --color-brand-dark: #1E1E1E;
+
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f5f5f5;
+  --color-border: #e5e7eb;
+  --color-text: #1E1E1E;
+  --color-text-muted: #727D84;
+
+  --font-body: 'Roboto', sans-serif;
+  --font-display: 'Jost', sans-serif;
+
+  --radius-card: 16px;
+  --radius-btn: 20px;
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.10);
+  --shadow-card-hover: 0 8px 32px rgba(0,0,0,0.16);
+}
+
+/* ─── Base styles ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100dvh;
+}
+
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Dark mode ─────────────────────────────────────────────────────────── */
+.dark {
+  --color-surface: #1E1E1E;
+  --color-surface-subtle: #2a2a2a;
+  --color-border: #3a3a3a;
+  --color-text: #f0f0f0;
+  --color-text-muted: #9ca3af;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LOADING PAGE
+   ───────────────────────────────────────────────────────────────────────── */
+.loading-page {
+  @apply flex items-center justify-center w-full h-dvh relative;
+  background: var(--color-surface);
+}
+
+.loading-bg {
+  @apply absolute inset-0 pointer-events-none;
+  background: radial-gradient(ellipse at 60% 40%, rgba(0,102,166,0.06) 0%, transparent 70%);
+}
+
+.loading-content {
+  @apply flex flex-col items-center gap-8 z-10;
+}
+
+.loading-logo {
+  @apply w-48 sm:w-64 h-auto object-contain;
+}
+
+.loading-indicator {
+  @apply flex flex-col items-center gap-3;
+}
+
+.loading-dots {
+  @apply flex gap-2;
+}
+
+.loading-dot {
+  @apply block w-2 h-2 rounded-full bg-brand-blue;
+}
+
+.loading-text {
+  @apply text-sm text-text-muted font-body tracking-widest uppercase;
+  font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ERROR PAGE
+   ───────────────────────────────────────────────────────────────────────── */
+.error-page {
+  @apply flex items-center justify-center w-full h-dvh;
+  background: var(--color-surface);
+}
+
+.error-content {
+  @apply flex flex-col items-center gap-6 px-8 max-w-sm text-center;
+}
+
+.error-logo {
+  @apply w-[40dvw] min-w-60 h-auto object-contain;
+}
+
+.error-icon {
+  @apply text-5xl;
+}
+
+.error-text {
+  @apply flex flex-col gap-2;
+}
+
+.error-title {
+  @apply text-xl font-semibold;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.error-description {
+  @apply text-sm leading-relaxed;
+  color: var(--color-text-muted);
+}
+
+.error-btn {
+  @apply px-6 py-3 rounded-full text-sm font-medium text-white transition-opacity;
+  background: var(--color-brand-blue);
+  border: none;
+  cursor: pointer;
+}
+
+.error-btn:hover {
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   APP HEADER
+   ───────────────────────────────────────────────────────────────────────── */
+.app-header {
+  @apply fixed top-4 left-4 right-4 flex items-center justify-between z-50 pointer-events-none;
+}
+
+.header-logo {
+  @apply pointer-events-auto;
+  background: var(--color-surface);
+  border-radius: var(--radius-btn);
+  padding: 8px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.header-logo-img {
+  @apply h-8 w-auto object-contain block;
+}
+
+.header-actions {
+  @apply flex items-center gap-2 pointer-events-auto;
+}
+
+.header-btn {
+  @apply relative flex items-center justify-center w-10 h-10 rounded-full transition-all cursor-pointer;
+  background: var(--color-surface);
+  border: none;
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+}
+
+.header-btn:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.header-badge {
+  @apply absolute -top-1 -right-1 w-4 h-4 rounded-full text-white text-xs flex items-center justify-center;
+  background: var(--color-brand-blue);
+  font-family: var(--font-body);
+  font-size: 10px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   HOMEPAGE LAYOUT
+   ───────────────────────────────────────────────────────────────────────── */
+.homepage {
+  @apply relative w-full h-dvh overflow-hidden;
+}
+
+.map-container {
+  @apply absolute inset-0 z-0;
+}
+
+/* Leaflet zoom control — position bottom right as in design */
+.leaflet-bottom.leaflet-right {
+  bottom: 24px;
+  right: 16px;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: none !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  border-radius: 50% !important;
+  margin-bottom: 4px !important;
+  font-size: 16px !important;
+}
+
+/* Obra tooltip no leaflet */
+.obra-tooltip {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 6px !important;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  color: var(--color-text) !important;
+  padding: 4px 8px !important;
+  box-shadow: var(--shadow-card) !important;
+  max-width: 200px;
+  white-space: normal;
+}
+
+/* Panel container */
+.panel-container {
+  @apply absolute top-20 left-4 bottom-8 z-30;
+  /* Mobile: nearly full width; Desktop: fixed width */
+  width: calc(100% - 32px);
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.panel-container > * {
+  pointer-events: all;
+}
+
+@media (min-width: 768px) {
+  .panel-container {
+    width: 340px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SIDE PANEL (lista de obras)
+   ───────────────────────────────────────────────────────────────────────── */
+.side-panel {
+  @apply flex flex-col rounded-2xl overflow-hidden h-full;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.side-panel-welcome {
+  @apply px-5 pt-5 pb-3 shrink-0;
+}
+
+.side-panel-title {
+  @apply text-2xl leading-tight mb-2;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.side-panel-title-brand {
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.side-panel-subtitle {
+  @apply text-xs leading-relaxed;
+  color: var(--color-text-muted);
+}
+
+.side-panel-search {
+  @apply px-4 py-2 shrink-0;
+}
+
+.search-input {
+  @apply w-full px-4 py-2 rounded-full text-sm outline-none transition-all;
+  background: var(--color-surface-subtle);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--color-brand-blue);
+}
+
+.side-panel-count {
+  @apply px-5 pb-1 text-xs;
+  color: var(--color-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LISTA DE OBRAS
+   ───────────────────────────────────────────────────────────────────────── */
+.obra-list {
+  @apply flex-1 overflow-y-auto list-none m-0 p-0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.obra-list-item {
+  @apply border-t;
+  border-color: var(--color-border);
+}
+
+.obra-list-item--selected .obra-list-item-btn {
+  background: rgba(0,102,166,0.06);
+}
+
+.obra-list-item-btn {
+  @apply w-full text-left px-5 py-3 flex flex-col gap-1 cursor-pointer transition-colors;
+  background: none;
+  border: none;
+  color: var(--color-text);
+}
+
+.obra-list-item-btn:hover {
+  background: var(--color-surface-subtle);
+}
+
+.obra-list-item-name {
+  @apply text-sm leading-snug;
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.obra-list-item-badges {
+  @apply flex gap-2 flex-wrap;
+}
+
+.obra-list-empty {
+  @apply px-5 py-8 text-sm text-center;
+  color: var(--color-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   IEC + STATUS BADGES
+   ───────────────────────────────────────────────────────────────────────── */
+.iec-badge, .status-badge {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  font-family: var(--font-body);
+  color: var(--badge-color, #9ca3af);
+  background: color-mix(in srgb, var(--badge-color, #9ca3af) 12%, transparent);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SUMMARY CARD
+   ───────────────────────────────────────────────────────────────────────── */
+.summary-card {
+  @apply flex flex-col rounded-2xl p-5 overflow-y-auto max-h-full;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.summary-card-header {
+  @apply flex items-center justify-between mb-3;
+}
+
+.summary-back-btn {
+  @apply flex items-center gap-1 text-xs cursor-pointer transition-opacity;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.summary-back-btn:hover { opacity: 0.7; }
+
+.summary-fav-btn {
+  @apply cursor-pointer transition-colors;
+  background: none;
+  border: none;
+  color: var(--color-brand-gray);
+}
+
+.summary-fav-btn:hover { color: var(--color-brand-blue); }
+
+.summary-title {
+  @apply text-base font-semibold leading-snug mb-2;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.summary-badges {
+  @apply flex gap-2 flex-wrap mb-3;
+}
+
+.summary-divider {
+  @apply my-3 border-none border-t;
+  border-color: var(--color-border);
+  border-top-width: 1px;
+  margin: 0 0 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.summary-fields {
+  @apply flex flex-col gap-3 mb-4;
+}
+
+.summary-field {
+  @apply flex flex-col gap-1;
+}
+
+.summary-field dt {
+  @apply flex items-center gap-1 text-xs;
+  color: var(--color-text-muted);
+}
+
+.summary-field dd {
+  @apply text-sm font-medium pl-4 m-0;
+  color: var(--color-text);
+}
+
+.summary-field--progress dd {
+  @apply text-right;
+}
+
+.progress-bar {
+  @apply w-full h-1.5 rounded-full overflow-hidden;
+  background: var(--color-surface-subtle);
+}
+
+.progress-fill {
+  @apply h-full rounded-full transition-all;
+  background: var(--color-brand-blue);
+}
+
+.progress-value {
+  @apply text-sm font-medium text-right;
+}
+
+.summary-full-btn {
+  @apply flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer mt-auto;
+  background: var(--color-surface-subtle);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.summary-full-btn:hover:not(:disabled) {
+  background: var(--color-brand-blue);
+  color: white;
+  border-color: var(--color-brand-blue);
+}
+
+.summary-full-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   DETAIL PANEL
+   ───────────────────────────────────────────────────────────────────────── */
+.detail-panel {
+  @apply flex flex-col rounded-2xl overflow-hidden max-h-full;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  /* Detail panel can be wider */
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .panel-container:has(.detail-panel) {
+    max-width: 580px;
+  }
+}
+
+.detail-header {
+  @apply flex items-center justify-between px-5 pt-4 pb-2 shrink-0;
+}
+
+.detail-back-btn {
+  @apply flex items-center gap-1 text-xs cursor-pointer transition-opacity;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.detail-back-btn:hover { opacity: 0.7; }
+
+.detail-header-actions {
+  @apply flex items-center gap-2;
+}
+
+.detail-fav-btn, .detail-close-btn {
+  @apply cursor-pointer transition-colors;
+  background: none;
+  border: none;
+  color: var(--color-brand-gray);
+}
+
+.detail-fav-btn:hover { color: var(--color-brand-blue); }
+.detail-close-btn:hover { color: #ef4444; }
+
+.detail-title {
+  @apply text-lg font-semibold leading-snug px-5 mb-2;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.detail-badges {
+  @apply flex gap-2 flex-wrap px-5 mb-3;
+}
+
+/* Tabs */
+.detail-tabs {
+  @apply flex border-b px-5 gap-1 shrink-0;
+  border-color: var(--color-border);
+}
+
+.detail-tab {
+  @apply py-2 px-3 text-sm cursor-pointer transition-colors relative;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.detail-tab--active {
+  color: var(--color-brand-blue);
+  font-weight: 500;
+}
+
+.detail-tab--active::after {
+  content: '';
+  @apply absolute bottom-0 left-0 right-0 h-0.5;
+  background: var(--color-brand-blue);
+}
+
+.detail-content {
+  @apply flex-1 overflow-y-auto px-5 py-4;
+  scrollbar-width: thin;
+}
+
+/* ─── Tab Geral ─── */
+.tab-geral, .tab-financeiro, .tab-contato {
+  @apply flex flex-col gap-3;
+}
+
+.info-card {
+  @apply p-3 rounded-xl;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.info-card-label {
+  @apply flex items-center gap-1 text-xs mb-1;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.info-card-value {
+  @apply text-sm font-medium m-0;
+  color: var(--color-text);
+}
+
+.info-card-value p {
+  margin: 0;
+}
+
+.info-row {
+  @apply grid gap-2;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.progress-value-row {
+  @apply flex justify-end text-sm font-medium mb-1;
+  color: var(--color-text);
+}
+
+.info-flag {
+  @apply flex items-center gap-2 px-3 py-2 rounded-xl text-sm;
+}
+
+.info-flag--danger {
+  background: rgba(239,68,68,0.1);
+  color: #ef4444;
+}
+
+.info-fonte {
+  @apply text-xs;
+  color: var(--color-text-muted);
+}
+
+/* Flags section */
+.flags-section {
+  @apply flex flex-col gap-2;
+}
+
+.flag-item {
+  @apply flex items-center gap-2 px-3 py-2 rounded-xl text-sm;
+  font-family: var(--font-body);
+}
+
+.flag-item--active {
+  background: rgba(239,68,68,0.08);
+  color: var(--color-text);
+}
+
+.flag-item--ok {
+  background: rgba(34,197,94,0.06);
+  color: var(--color-text);
+}
+
+.flag-status {
+  @apply ml-auto text-xs font-medium;
+  color: var(--color-text-muted);
+}
+
+/* Contracts */
+.contracts-section {
+  @apply flex flex-col gap-2;
+}
+
+.section-subtitle {
+  @apply text-sm font-semibold;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.contract-item {
+  @apply flex items-center gap-2 px-3 py-2 rounded-xl text-sm;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.contract-number {
+  @apply font-medium flex-1;
+  color: var(--color-text);
+}
+
+.contract-value {
+  @apply text-xs;
+  color: var(--color-text-muted);
+}
+
+.value-highlight {
+  @apply text-base font-bold;
+  color: var(--color-brand-blue);
+}
+
+.code-text {
+  @apply font-mono text-xs;
+}
+
+/* Skeletons */
+.detail-skeleton {
+  @apply flex flex-col gap-3 p-5;
+}
+
+.skeleton-line {
+  @apply h-3 rounded-full animate-pulse;
+  background: var(--color-surface-subtle);
+}
+
+.detail-error {
+  @apply px-5 py-4 text-sm;
+  color: #ef4444;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   INSIGHT BOX
+   ───────────────────────────────────────────────────────────────────────── */
+.insight-box {
+  @apply p-3 rounded-xl flex flex-col gap-2;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.insight-header {
+  @apply flex items-center gap-2 flex-wrap;
+}
+
+.insight-icon {
+  @apply text-base;
+}
+
+.insight-title {
+  @apply text-xs font-semibold;
+  color: var(--color-text);
+}
+
+.insight-source {
+  @apply text-xs px-1.5 py-0.5 rounded;
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+}
+
+.insight-source--llm {
+  background: rgba(0,102,166,0.1);
+  color: var(--color-brand-blue);
+}
+
+.insight-persona {
+  @apply flex ml-auto;
+}
+
+.persona-btn {
+  @apply text-xs px-2 py-0.5 cursor-pointer transition-all;
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.persona-btn:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.persona-btn:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.persona-btn--active {
+  background: var(--color-brand-blue);
+  color: white;
+  border-color: var(--color-brand-blue);
+}
+
+.insight-loading {
+  @apply flex flex-col gap-2;
+}
+
+.insight-error {
+  @apply text-xs m-0;
+  color: #ef4444;
+}
+
+.insight-text {
+  @apply text-xs leading-relaxed m-0;
+  color: var(--color-text);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   OVERLAY BACKDROP
+   ───────────────────────────────────────────────────────────────────────── */
+.overlay-backdrop {
+  @apply fixed inset-0 z-60;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   FILTER PANEL
+   ───────────────────────────────────────────────────────────────────────── */
+.filter-panel, .favorites-panel {
+  @apply fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-70 w-full max-h-[80dvh] overflow-y-auto rounded-2xl p-6 flex flex-col gap-5;
+  max-width: 460px;
+  background: var(--color-surface);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+
+.filter-header {
+  @apply flex items-center justify-between;
+}
+
+.filter-title {
+  @apply text-lg font-semibold flex items-center gap-2;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.filter-close {
+  @apply cursor-pointer transition-opacity;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+}
+
+.filter-close:hover { opacity: 0.6; }
+
+.filter-section {
+  @apply flex flex-col gap-2;
+}
+
+.filter-label {
+  @apply text-xs font-semibold uppercase tracking-wider;
+  color: var(--color-text-muted);
+}
+
+.filter-chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.filter-chip {
+  @apply px-3 py-1.5 rounded-full text-xs cursor-pointer transition-all;
+  background: var(--color-surface-subtle);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.filter-chip--active {
+  background: var(--color-brand-blue);
+  color: white;
+  border-color: var(--color-brand-blue);
+}
+
+.filter-chip:hover:not(.filter-chip--active) {
+  border-color: var(--color-brand-blue);
+  color: var(--color-brand-blue);
+}
+
+.filter-toggles {
+  @apply flex flex-col gap-3;
+}
+
+.filter-toggle-row {
+  @apply flex items-center justify-between;
+}
+
+.filter-toggle-label {
+  @apply text-sm;
+  color: var(--color-text);
+}
+
+.filter-toggle {
+  @apply relative w-10 h-5 rounded-full transition-colors cursor-pointer;
+  background: var(--color-border);
+  border: none;
+}
+
+.filter-toggle--on {
+  background: var(--color-brand-blue);
+}
+
+.filter-toggle-thumb {
+  @apply absolute top-0.5 left-0.5 w-4 h-4 rounded-full transition-transform;
+  background: white;
+}
+
+.filter-toggle--on .filter-toggle-thumb {
+  transform: translateX(20px);
+}
+
+.filter-input {
+  @apply w-full px-4 py-2 rounded-xl text-sm outline-none transition-all;
+  background: var(--color-surface-subtle);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.filter-input:focus {
+  border-color: var(--color-brand-blue);
+}
+
+.filter-actions {
+  @apply flex gap-3 justify-end;
+}
+
+.filter-btn-reset {
+  @apply px-4 py-2 rounded-full text-sm cursor-pointer transition-all;
+  background: none;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.filter-btn-reset:hover {
+  border-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+.filter-btn-apply {
+  @apply px-5 py-2 rounded-full text-sm text-white cursor-pointer transition-all;
+  background: var(--color-brand-blue);
+  border: none;
+  font-family: var(--font-body);
+}
+
+.filter-btn-apply:hover {
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   FAVORITES PANEL
+   ───────────────────────────────────────────────────────────────────────── */
+.fav-count {
+  @apply text-xs px-2 py-0.5 rounded-full ml-1;
+  background: var(--color-brand-blue);
+  color: white;
+}
+
+.fav-empty {
+  @apply text-center py-8 flex flex-col items-center gap-2;
+  color: var(--color-text-muted);
+}
+
+.fav-empty span {
+  @apply text-3xl;
+}
+
+.fav-empty p {
+  @apply text-sm m-0;
+}
+
+.fav-item {
+  @apply flex items-center;
+}
+
+.fav-item .obra-list-item-btn {
+  flex: 1;
+}
+
+.fav-remove-btn {
+  @apply p-2 cursor-pointer transition-colors shrink-0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+}
+
+.fav-remove-btn:hover { color: #ef4444; }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   CHARTS / DASHBOARD
+   ───────────────────────────────────────────────────────────────────────── */
+.obra-charts {
+  @apply flex flex-col gap-4;
+}
+
+.chart-card {
+  @apply p-4 rounded-xl;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.chart-title {
+  @apply text-sm font-semibold mb-0.5;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.chart-subtitle {
+  @apply text-xs mb-3 m-0;
+  color: var(--color-text-muted);
+}
+
+/* IEC meter */
+.iec-meter {
+  @apply w-full h-3 rounded-full overflow-hidden mb-2;
+  background: var(--color-border);
+}
+
+.iec-meter-fill {
+  @apply h-full rounded-full transition-all;
+}
+
+.iec-meter-labels {
+  @apply flex justify-between text-xs;
+  color: var(--color-text-muted);
+}
+
+.iec-meter-value {
+  @apply font-bold text-sm;
+}
+
+/* Legend */
+.chart-legend {
+  @apply flex flex-wrap gap-2 mt-2;
+}
+
+.legend-item {
+  @apply flex items-center gap-1 text-xs;
+  color: var(--color-text-muted);
+}
+
+.legend-dot {
+  @apply w-2 h-2 rounded-full shrink-0;
+}
+
+/* Financial tiles */
+.chart-tiles {
+  @apply grid grid-cols-2 gap-2;
+}
+
+.chart-tile {
+  @apply p-3 rounded-xl flex flex-col gap-0.5;
+  background: var(--color-brand-dark);
+  color: white;
+}
+
+.dark .chart-tile {
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.tile-label {
+  @apply text-xs opacity-70;
+}
+
+.tile-value {
+  @apply text-sm font-bold;
+}
+
+.tile-value--secondary {
+  color: #22c55e;
+}
+
+/* Chart de última atualização */
+.chart-last-update {
+  @apply flex items-center gap-2 text-xs px-3 py-2 rounded-xl;
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+}
+
+/* Recharts text color para dark mode */
+.dark .recharts-cartesian-axis-tick-value,
+.dark .recharts-text {
+  fill: var(--color-text-muted) !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ZOOM CONTROL (Leaflet)
+   ───────────────────────────────────────────────────────────────────────── */
+.leaflet-bottom.leaflet-right .leaflet-control-zoom {
+  margin-bottom: 24px;
+  margin-right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: none !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  border-radius: 50% !important;
+  box-shadow: var(--shadow-card) !important;
+  font-size: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--color-brand-blue) !important;
+  color: white !important;
+}
+
+/* Info button (i) — custom info overlay trigger, positioned above zoom */
+.leaflet-control-attribution {
+  background: var(--color-surface) !important;
+  color: var(--color-text-muted) !important;
+  font-size: 10px !important;
+}
+
+/* ─── Scrollbar styling ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* ─── Focus visible styles para acessibilidade ─────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+/* ─── Mobile ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app-header {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+
+  .panel-container {
+    left: 12px;
+    right: 12px;
+    top: 76px;
+    width: auto;
+    max-width: none;
+  }
+
+  .detail-panel {
+    max-height: calc(100dvh - 100px);
+  }
+}
+
+/* ─── Marker cluster ─────────────────────────────────────────── */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(0, 102, 166, 0.15) !important;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: rgba(0, 102, 166, 0.75) !important;
+  color: white !important;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.dark .marker-cluster-small,
+.dark .marker-cluster-medium,
+.dark .marker-cluster-large {
+  background-color: rgba(0, 152, 74, 0.15) !important;
+}
+
+.dark .marker-cluster-small div,
+.dark .marker-cluster-medium div,
+.dark .marker-cluster-large div {
+  background-color: rgba(0, 152, 74, 0.8) !important;
+}
